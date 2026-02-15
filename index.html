@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Audit | Marketing & Moliya</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-gradient-1"></div>
+    <div class="bg-gradient-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i data-lucide="activity"></i>
+                <span>Business Audit Pro</span>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- VIEW: Welcome Screen -->
+            <section id="welcome-view" class="view active">
+                <div class="hero-content">
+                    <h1 class="hero-title">Biznesingizning <span class="gradient-text">Haqiqiy Holatini</span> Biling
+                    </h1>
+                    <p class="hero-desc">
+                        Marketing va Moliya tizimidagi kamchiliklarni aniqlang, foydangizni oshirish yo'llarini kashf
+                        qiling.
+                    </p>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i data-lucide="target"></i>
+                            <span>Aniq Maqsadlar</span>
+                        </div>
+                        <div class="feature-item">
+                            <i data-lucide="trending-up"></i>
+                            <span>O'sish Strategiyasi</span>
+                        </div>
+                        <div class="feature-item">
+                            <i data-lucide="alert-triangle"></i>
+                            <span>Xavflarni Baholash</span>
+                        </div>
+                    </div>
+                    <button id="start-btn" class="btn-primary">
+                        Auditni Boshlash <i data-lucide="arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- VIEW: Question Wizard -->
+            <section id="wizard-view" class="view hidden">
+                <div class="wizard-header">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <span class="step-indicator">Savol <span id="current-step-num">1</span> / <span
+                            id="total-steps">9</span></span>
+                </div>
+
+                <div class="question-container" id="question-container">
+                    <!-- Dynamic Question Content Will Be Injected Here -->
+                </div>
+
+                <div class="wizard-actions">
+                    <button id="prev-btn" class="btn-secondary hidden">Ortga</button>
+                    <button id="next-btn" class="btn-primary" disabled>Keyingisi</button>
+                </div>
+            </section>
+
+            <!-- VIEW: Report Dashboard -->
+            <section id="report-view" class="view hidden">
+                <div class="report-header">
+                    <h2>Sizning Biznes Audit Xulosangiz</h2>
+                    <p>Marketing va Moliya tahlili natijalari</p>
+                </div>
+
+                <!-- Score / Risk Level -->
+                <div class="risk-card" id="risk-card">
+                    <div class="risk-icon-wrapper">
+                        <i data-lucide="shield-alert" id="risk-icon"></i>
+                    </div>
+                    <div class="risk-info">
+                        <h3>Xavf Darajasi: <span id="risk-level">Yuqori</span></h3>
+                        <p id="risk-desc">Sizda CRM va Sotuv bo'limi yo'qligi sababli yo'qotishlar kuzatilmoqda.</p>
+                    </div>
+                </div>
+
+                <!-- Financial Targets Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Oylik Maqsad</span>
+                        <div class="stat-value" id="res-income">$10,000</div>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Kerakli Mijozlar</span>
+                        <div class="stat-value" id="res-clients">167 ta</div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <span class="stat-label">Kerakli Lidlar</span>
+                        <div class="stat-value" id="res-leads">557 ta</div>
+                        <span class="stat-sub">Konversiya asosida</span>
+                    </div>
+                </div>
+
+                <!-- Budget Calculator -->
+                <div class="budget-section">
+                    <h3><i data-lucide="wallet"></i> Tavsiya Etilgan Reklama Byudjeti</h3>
+                    <div class="budget-options">
+                        <div class="budget-box clean">
+                            <span class="budget-label">Minimal (Test)</span>
+                            <span class="budget-amount" id="res-budget-min">$624</span>
+                        </div>
+                        <div class="budget-box premium">
+                            <span class="budget-label">Optimal (O'sish)</span>
+                            <span class="budget-amount" id="res-budget-opt">$1,170</span>
+                        </div>
+                    </div>
+                    <p class="budget-note">
+                        <i data-lucide="info"></i>
+                        <span id="budget-penalty-note">CRM tizimi yo'qligi sababli reklama byudjeti 20% ga
+                            qimmatlashishi mumkin.</span>
+                    </p>
+                </div>
+
+                <!-- Chart Section -->
+                <div class="chart-container"
+                    style="position: relative; height:300px; width:100%; margin-bottom: 30px; background: rgba(255,255,255,0.02); padding: 20px; border-radius: 16px; border: 1px solid var(--glass-border);">
+                    <h3 style="margin-bottom: 15px; font-size: 1.1rem;"><i data-lucide="bar-chart-2"
+                            style="margin-right: 8px;"></i>Potentsial O'sish Ko'rsatkichi</h3>
+                    <canvas id="growthChart"></canvas>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="recommendations-section">
+                    <h3><i data-lucide="check-circle-2"></i> Muhim Tavsiyalar</h3>
+                    <ul class="rec-list" id="rec-list">
+                        <!-- Dynamic Recommendations -->
+                    </ul>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="location.reload()">Qayta Audit</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.0.0"></script>
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
